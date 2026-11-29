@@ -4,6 +4,8 @@ import {
   getStudent,
   insertStudent,
   insertStudents,
+  updateStudent,
+  deleteStudent,
 } from "./students.js";
 
 const printStudents = (students) => {
@@ -58,7 +60,21 @@ const main = async () => {
     //   },
     // ]);
     // console.log(`${count} students were inserted`);
-    // printStudents(await getStudents());
+
+    console.log("\n***** UPDATE A STUDENT *****");
+    const updated = await updateStudent(newId, {
+      firstName: "Snake",
+      lastName: "Plissken",
+    });
+
+    console.log(updated ? "Student updated" : "No student with that id");
+
+    console.log("\n***** DELETE A STUDENT *****");
+    const deleted = await deleteStudent(newId);
+    console.log(deleted ? "Student deleted" : "No student with that id");
+
+    console.log(await getStudent(newId));
+    printStudents(await getStudents());
   } catch (error) {
     console.log(`${error.name}: ${error.message}`);
   } finally {

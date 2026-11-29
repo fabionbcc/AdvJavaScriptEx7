@@ -29,3 +29,32 @@ export const insertStudents = async (student) => {
   //   console.log(result);
   return result.insertedCount;
 };
+
+export const updateStudent = async (id, changes) => {
+  if (!ObjectId.isValid(id)) {
+    return false;
+  }
+
+  const result = await studentsCollection.updateOne(
+    { _id: new ObjectId(id) },
+    { $set: changes },
+  );
+
+  // console.log(result);
+  return result.matchedCount === 1;
+};
+
+/**
+ * Delete one student.
+ * @param {string|ObjectId} id - the student's id
+ * @returns {Promise<boolean>} true if a student was deleted
+ */
+export const deleteStudent = async (id) => {
+  if (!ObjectId.isValid(id)) {
+    return false;
+  }
+
+  const result = await studentsCollection.deleteOne({ _id: new ObjectId(id) });
+
+  return result.deletedCount === 1;
+};
